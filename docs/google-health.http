@@ -1,0 +1,55 @@
+### StepBound: try the Google Health API by hand
+# Works with the VS Code "REST Client" extension (Huachao Mao), as in Google's
+# "Make your first Google Health API call" codelab. These are the same calls
+# backend/app/providers/fitbit.py makes. Don't commit real secrets or tokens here.
+#
+# 1. Fill in client_id and secret from your Google Cloud OAuth client.
+# 2. Ctrl+Click the authorization URL below (don't use Send Request on it),
+#    sign in as a test user, then copy the `code` from the redirected URL.
+# 3. Paste it into the token request, then Send Request.
+# 4. Send the steps request.
+
+@client_id =
+@secret =
+# Must be registered under "Authorized redirect URIs" on the OAuth client.
+# This is the app's own callback; https://www.google.com also works for manual testing.
+@redirect_uri = http://localhost:8000/api/oauth/fitbit/callback
+@accessToken = {{user.response.body.access_token}}
+@refreshToken = {{user.response.body.refresh_token}}
+
+### Authorization URL (open in a browser, replace CLIENT_ID)
+# The app also sends state, code_challenge (PKCE S256) and prompt=consent.
+https://accounts.google.com/o/oauth2/v2/auth?client_id=CLIENT_ID&redirect_uri=http://localhost:8000/api/oauth/fitbit/callback&response_type=code&access_type=offline&prompt=consent&scope=https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly
+
+### Exchange the authorization code for tokens
+# @name user
+POST https://oauth2.googleapis.com/token
+Content-Type: application/x-www-form-urlencoded
+
+code=authorization-code&client_id={{client_id}}&client_secret={{secret}}&redirect_uri={{redirect_uri}}&grant_type=authorization_code
+
+### Daily step totals (what StepBound syncs). Adjust the dates; end is exclusive.
+POST https://health.googleapis.com/v4/users/me/dataTypes/steps/dataPoints:dailyRollUp
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "range": {
+    "start": {"date": {"year": 2026, "month": 12, "day": 13}, "time": {"hours": 0, "minutes": 0, "seconds": 0, "nanos": 0}},
+    "end":   {"date": {"year": 2026, "month": 12, "day": 20}, "time": {"hours": 0, "minutes": 0, "seconds": 0, "nanos": 0}}
+  },
+  "windowSizeDays": 1,
+  "pageSize": 90
+}
+
+### Refresh the access token
+POST https://oauth2.googleapis.com/token
+Content-Type: application/x-www-form-urlencoded
+
+client_id={{client_id}}&client_secret={{secret}}&refresh_token={{refreshToken}}&grant_type=refresh_token
+
+### Revoke (what "Disconnect & Revoke Token" does)
+POST https://oauth2.googleapis.com/revoke
+Content-Type: application/x-www-form-urlencoded
+
+token={{refreshToken}}

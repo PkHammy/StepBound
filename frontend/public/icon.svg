@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="StepBound">
+  <rect width="512" height="512" rx="96" fill="#1c1a27"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#f5c542" stroke-width="20"/>
+  <!-- footprint, sole -->
+  <path d="M214 170c-34 0-56 40-54 92 2 46 22 82 30 112 6 24 24 38 46 36 26-2 40-22 38-52-2-26-14-44-12-74 2-34 14-50 10-74-4-24-26-40-58-40z" fill="#f5c542"/>
+  <!-- toes -->
+  <circle cx="300" cy="150" r="18" fill="#f5c542"/>
+  <circle cx="330" cy="178" r="15" fill="#f5c542"/>
+  <circle cx="346" cy="212" r="13" fill="#f5c542"/>
+  <circle cx="350" cy="246" r="11" fill="#f5c542"/>
+  <!-- sword spark -->
+  <path d="M330 300l44 44m-10-54l-20 20m40 0l-20 20" stroke="#a855f7" stroke-width="14" stroke-linecap="round"/>
+</svg>
